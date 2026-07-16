@@ -1,162 +1,324 @@
-/* ===========================
-Estilos generales
-=========================== */
-body {
-font-family: 'Segoe UI', Arial, sans-serif;
+/*==================================
+        ESTILO MODERNO GLASS
+==================================*/
 
-background: linear-gradient(135deg, #5a7da1 0%, #05192e 100%);
-color: #f8fafc;
-margin: 0;
-padding: 20px;
-display: flex;
-flex-direction: column;
-align-items: center;
-min-height: 100vh;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
-/* ===========================
-Encabezado
-=========================== */
-header {
-text-align: center;
-margin-bottom: 30px;
-}
-header h1 {
-margin-bottom: 10px;
-font-size: 2rem;
-}
-header p {
-color: #dbeafe;
-font-size: 15px;
-}
-/* ===========================
-Contenedor principal
-=========================== */
 
-main {
-width: 100%;
-max-width: 900px;
-}
-/* ===========================
-Buscador
-=========================== */
-.search-container {
-display: flex;
-justify-content: center;
-gap: 10px;
-flex-wrap: wrap;
-margin-bottom: 25px;
-}
-input {
-width: 280px;
-padding: 12px;
-border-radius: 8px;
-border: 1px solid #156e80;
-background: #166561;
-color: white;
-font-size: 15px;
-}
-input::placeholder {
-color: #d1fae5;
-}
-button {
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:#f5f5f5;
+    overflow-x:hidden;
 
-padding: 12px 20px;
-border: none;
-border-radius: 8px;
-background: #4acfde;
-color: #083344;
-font-size: 15px;
-font-weight: bold;
-cursor: pointer;
-transition: 0.3s;
+    background:
+    linear-gradient(135deg,#1b1b2f,#16213e,#0f3460,#533483);
+    background-size:400% 400%;
+    animation:fondo 15s ease infinite;
 }
-button:hover {
-background: #6b8eae;
-transform: scale(1.05);
+
+@keyframes fondo{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
-/* ===========================
-Tarjeta de información
-=========================== */
-.weather-card {
-background: rgba(132, 147, 215, 0.95);
-padding: 25px;
-border-radius: 15px;
-border: 1px solid #7f8fc9;
-box-shadow: 0 10px 25px rgba(0,0,0,.35);
-margin-bottom: 25px;
-line-height: 1.7;
+
+/* Círculos decorativos */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    background:rgba(255,0,150,.25);
+    top:-180px;
+    left:-180px;
+    filter:blur(80px);
+    z-index:-2;
 }
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(0,255,255,.15);
+    bottom:-220px;
+    right:-180px;
+    filter:blur(100px);
+    z-index:-2;
+}
+
+/*==================================
+            HEADER
+==================================*/
+
+header{
+    width:100%;
+    max-width:1000px;
+    text-align:center;
+    margin:50px auto 35px;
+}
+
+header h1{
+    font-size:3rem;
+    font-weight:700;
+    color:#ffffff;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#d6d6d6;
+    font-size:17px;
+}
+
+/*==================================
+          CONTENEDOR
+==================================*/
+
+main{
+    width:100%;
+    max-width:1000px;
+    padding:20px;
+}
+
+/*==================================
+          BUSCADOR
+==================================*/
+
+.search-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+}
+
+input{
+    width:330px;
+    padding:15px 20px;
+    border:none;
+    border-radius:14px;
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+
+    color:#fff;
+    font-size:15px;
+
+    border:1px solid rgba(255,255,255,.25);
+    transition:.35s;
+}
+
+input::placeholder{
+    color:#ddd;
+}
+
+input:focus{
+    outline:none;
+    background:rgba(255,255,255,.18);
+    border-color:#ff7ad9;
+    box-shadow:0 0 20px rgba(255,122,217,.4);
+}
+
+button{
+    padding:15px 28px;
+    border:none;
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#ff4fa7,#7b61ff);
+
+    color:#fff;
+    font-size:15px;
+    font-weight:bold;
+
+    cursor:pointer;
+    transition:.35s;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 15px 35px rgba(255,79,167,.45);
+}
+
+/*==================================
+            TARJETA
+==================================*/
+
+.weather-card{
+
+    width:100%;
+    max-width:900px;
+
+    margin:auto;
+    margin-bottom:30px;
+
+    padding:35px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+}
+
 .weather-card h2,
+.weather-card h3{
 
+    text-align:center;
+    margin-bottom:18px;
+    color:#ffffff;
+}
 
-.weather-card h3 {
-text-align: center;
-margin-top: 0;
-}
-.description {
-background: rgba(0,0,0,.25);
-padding: 10px;
-border-radius: 8px;
-}
-.geo-data {
-color: #d1fae5;
-margin-top: 10px;
-}
-.weather-data {
-margin-top: 15px;
-}
-.weather-data h4 {
-color: #d1fae5;
-text-transform: uppercase;
-letter-spacing: 1px;
-}
-.weather-data p {
-margin: 8px 0;
-}
-.success-footer {
-margin-top: 20px;
-text-align: center;
+.description{
 
+    background:rgba(255,255,255,.08);
 
-color: #d1fae5;
-font-weight: bold;
-}
-/* ===========================
-Mapa
-=========================== */
-#map {
-width: 100%;
-height: 450px;
-border-radius: 15px;
-overflow: hidden;
-border: 3px solid #4acfde;
-box-shadow: 0 10px 25px rgba(0,0,0,.4);
-margin-top: 20px;
-}
-/* ===========================
-Línea divisoria
-=========================== */
-hr {
-border: none;
-border-top: 1px solid rgba(255,255,255,.3);
-margin: 20px 0;
-}
-/* ===========================
-Responsive
-=========================== */
-@media (max-width: 768px) {
+    padding:18px;
 
+    border-radius:15px;
 
-.search-container {
-flex-direction: column;
-align-items: center;
+    border-left:5px solid #ff4fa7;
+
+    margin-bottom:20px;
 }
-input,
-button {
-width: 100%;
-max-width: 350px;
+
+.geo-data{
+
+    margin-top:15px;
+    color:#dddddd;
 }
-#map {
-height: 350px;
+
+.weather-data{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-top:25px;
 }
+
+.weather-data p{
+
+    background:rgba(255,255,255,.08);
+
+    padding:15px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    transition:.3s;
+}
+
+.weather-data p:hover{
+
+    transform:scale(1.04);
+
+    background:rgba(255,255,255,.14);
+}
+
+.success-footer{
+
+    margin-top:25px;
+    text-align:center;
+    color:#ffc6f0;
+}
+
+/*==================================
+             MAPA
+==================================*/
+
+#map{
+
+    width:100%;
+    max-width:900px;
+    height:450px;
+
+    margin:35px auto;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    border:2px solid rgba(255,255,255,.25);
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.35);
+}
+
+/*==================================
+             HR
+==================================*/
+
+hr{
+
+    border:none;
+
+    height:1px;
+
+    background:rgba(255,255,255,.18);
+
+    margin:30px 0;
+}
+
+/*==================================
+            FIRMA
+==================================*/
+
+.firma{
+
+    margin-top:20px;
+
+    color:#d4d4d4;
+
+    text-align:center;
+
+    font-size:13px;
+
+    opacity:.75;
+}
+
+/*==================================
+          RESPONSIVE
+==================================*/
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:2.2rem;
+    }
+
+    .search-container{
+        flex-direction:column;
+    }
+
+    input,
+    button{
+        width:100%;
+        max-width:360px;
+    }
+
+    .weather-card{
+        padding:25px;
+    }
+
+    #map{
+        height:320px;
+    }
+
 }

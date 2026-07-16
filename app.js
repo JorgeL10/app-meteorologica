@@ -117,7 +117,6 @@ condition = condiciones[Math.floor(Math.random() * condiciones.length)];
 weatherCard.innerHTML = `
 <h2>📍 ${city}</h2>
 
-Mtro. René Peña Martínez
 
 <p class="description">
 <strong>Descripción oficial:</strong><br>
@@ -145,8 +144,6 @@ ${lugar.display_name}
 <p><strong>💧 Humedad:</strong> ${humidity}%</p>
 
 <p><strong>☁ Condición:</strong> ${condition}</p>
-
-Mtro. René Peña Martínez
 
 </div>
 
